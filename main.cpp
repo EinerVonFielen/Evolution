@@ -1,24 +1,21 @@
-#include <raylib.h>
+#include "scene.hpp"
 
 
-#define WINDOW_START_HEIGHT 540
-#define WINDOW_START_WIDTH 960
-
+Scene scene;
 
 int main(int argc, char* argv[]) {
 
     SetConfigFlags(FLAG_WINDOW_RESIZABLE);
     SetTraceLogLevel(LOG_ERROR);
 
-    InitWindow(WINDOW_START_WIDTH, WINDOW_START_HEIGHT, "Evolution");
+    InitWindow(scene.window.width, scene.window.height, "Evolution");
 
     SetTargetFPS(60);
     SetExitKey(KEY_NULL);
-    
 
     while(!WindowShouldClose()){
 
-        float dt = GetFrameTime();
+        //float dt = GetFrameTime();
 
         BeginDrawing();
             ClearBackground(GRAY);
