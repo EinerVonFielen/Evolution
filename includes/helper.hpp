@@ -1,10 +1,36 @@
 #pragma once
 
-#include <glm/glm.hpp>
-#include <raylib.h>
+//  >   >    >>
+
+//  <   <    <<
+
+//  <>        <  >
+
+//  ->
+
+#include "glm/glm.hpp"
+#include "raylib.h"
 #include <iostream>
+#include <vector>
 
 using glm::vec2, glm::vec3;
 using glm::uvec2, glm::ivec2, glm::uvec3, glm::ivec3;
 using glm::max, glm::min;
+
 using std::cout, std::endl;
+using std::vector;
+
+
+template<typename... Args>
+char* aprintf(const char* format, Args... args){
+    const char* temp = TextFormat(format, args...);
+    int len = 0;
+    for (;;len++) if (temp[len] == 0) break;
+
+    char* result = new char[len + 1];
+    for (int i = 0; i <= len; i++){
+        result[i] = temp[i];
+    }
+
+    return result;
+}

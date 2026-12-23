@@ -1,0 +1,53 @@
+#include "scene.hpp"
+
+// Public:
+
+void Scene::Update(){
+    CheckWindowSize();
+    ui.Update();
+}
+
+
+void Scene::Draw(){
+    ClearBackground(GRAY);
+    ui.Draw();
+}
+
+
+void Scene::Init(int argc, char* argv[]){
+    window.width = GetRenderWidth();
+    window.height = GetRenderHeight();
+    window.size = uvec2(window.width, window.height);
+
+    ParseOptions(argc, argv);
+
+    ui.LoadFonts();
+    ui.elements.push_back(new FPSCounter(window.size));
+}
+
+
+
+// Private:
+
+
+void Scene::CheckWindowSize(){
+    if (!IsWindowResized()) return;
+
+    window.width = GetRenderWidth();
+    window.height = GetRenderHeight();
+    window.size = uvec2(window.width, window.height);
+
+    ui.SetWindowSize(window.size);
+}
+
+
+void Scene::ParseOptions(int argc, char* argv[]){
+    for (int i = 1; i < argc; i++){
+        if (argv[i][0] != '-') continue;
+        switch(argv[i][1]){
+
+            default:
+                cout << "No option -" << argv[i][1] << endl;
+        }
+    }
+}

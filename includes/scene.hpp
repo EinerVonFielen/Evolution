@@ -1,6 +1,6 @@
 #include "helper.hpp"
 #include "preferences.hpp"
-
+#include "ui.hpp"
 
 class Scene{
 
@@ -12,11 +12,17 @@ class Scene{
         uvec2 size;
     } window;
 
+    UI ui;
 
-    Scene(){
-        window.width = WINDOW_START_WIDTH;
-        window.height = WINDOW_START_HEIGHT;
-        window.size = uvec2(window.width, window.height);
-    }
 
+    Scene(){}
+
+    void Update();
+    void Draw();
+    void Init(int argc, char* argv[]);
+
+    private:
+
+    void CheckWindowSize();
+    void ParseOptions(int argc, char* argv[]);
 };
