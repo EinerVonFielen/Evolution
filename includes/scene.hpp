@@ -10,6 +10,7 @@ class Scene{
         int width;
         int height;
         uvec2 size;
+        int framerate;
     } window;
 
     UI ui;

@@ -21,8 +21,8 @@ class UIElement {
     virtual void Update() = 0;
     virtual void Draw() = 0;
 
-    void SetPosition(uvec2 windowSize){
-        position.now = position.offset + vec2(windowSize) * position.anchor;
+    void SetPosition(vec2 windowSize){
+        position.now = position.offset + windowSize * position.anchor;
     }
 
     void inline Drawtext(const char * text, Vector2 pos, int size, Color color){
@@ -37,18 +37,15 @@ class FPSCounter : public UIElement{
 
     void Draw() override {
         if (state.hidden) return;
-        //DrawText(TextFormat("%.1f", 1.f / GetFrameTime()), position.now.x, position.now.y, 28, GREEN);
-        //DrawTextEx(fonts[2], TextFormat("%.1f", 1.f / GetFrameTime()), {position.now.x, position.now.y}, 1.0, 0.0f, GREEN);
         Drawtext(TextFormat("%.1f", 1.f / GetFrameTime()), {position.now.x, position.now.y}, 2, GREEN);
     }
 
     void Update() override {}
 
-    FPSCounter(uvec2 windowSize){
+    FPSCounter(){
         position.anchor = vec2(1, 1);
         position.offset = vec2(-60, - 35);
         position.layer = 10;
-        SetPosition(windowSize);
     }
 
 };

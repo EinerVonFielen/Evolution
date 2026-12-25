@@ -18,11 +18,14 @@ void Scene::Init(int argc, char* argv[]){
     window.width = GetRenderWidth();
     window.height = GetRenderHeight();
     window.size = uvec2(window.width, window.height);
+    window.framerate = FRAMERATE;
 
     ParseOptions(argc, argv);
 
-    ui.LoadFonts();
-    ui.elements.push_back(new FPSCounter(window.size));
+    ui.LoadFonts("resources/fonts/GoogleSans_17pt-Medium.ttf");
+    ui.SetWindowSize(window.size);
+
+    ui.AddElement<FPSCounter>();
 }
 
 

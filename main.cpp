@@ -11,12 +11,11 @@ int main(int argc, char* argv[]) {
     InitWindow(WINDOW_START_WIDTH, WINDOW_START_HEIGHT, "Evolution");
     scene.Init(argc, argv);
 
-    SetTargetFPS(0);
+    SetTargetFPS(FRAMERATE);
     SetExitKey(KEY_NULL);
 
     while(!WindowShouldClose()){
 
-        //float dt = GetFrameTime();
         scene.Update();
 
         BeginDrawing();
