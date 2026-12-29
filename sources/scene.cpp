@@ -9,7 +9,7 @@ void Scene::Update(){
 
 
 void Scene::Draw(){
-    ClearBackground(GRAY);
+    ClearBackground(BASECOLOR);
     ui.Draw();
 }
 

@@ -25,3 +25,5 @@ debug: evolution_db
 
 clean:
 	rm -f evolution evolution_db
+
+new: clean run
