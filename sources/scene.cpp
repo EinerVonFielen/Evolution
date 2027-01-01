@@ -4,7 +4,8 @@
 
 void Scene::Update(){
     CheckWindowSize();
-    ui.Update();
+    Function pressedFunction = ui.Update();
+    ButtonFunctions(pressedFunction);
 }
 
 
@@ -26,14 +27,26 @@ void Scene::Init(int argc, char* argv[]){
     ui.SetWindowSize(window.size);
 
     ui.AddElement<FPSCounter>();
-    ui.AddElement<MainMenuButton>(vec2(100, -325), "Button 1");
-    ui.AddElement<MainMenuButton>(vec2(100, -250), "Button 2");
-    ui.AddElement<MainMenuButton>(vec2(100, -175), "Button 3");
+    ui.AddElement<MainMenuButton>(vec2(100, -325), "Button 1", Function::MainMenu);
+    ui.AddElement<MainMenuButton>(vec2(100, -250), "Button 2", Function::None);
+    ui.AddElement<MainMenuButton>(vec2(100, -175), "Button 3", Function::None);
 }
 
 
 
 // Private:
+
+
+void Scene::ButtonFunctions(Function func){
+
+    switch(func){
+        case Function::None:
+            break;
+        default:
+            cout << "Function for Button not implemented yet" << endl;
+            break;
+    }
+}
 
 
 void Scene::CheckWindowSize(){

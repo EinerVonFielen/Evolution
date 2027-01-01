@@ -4,7 +4,7 @@
 //public:
 
 
-void UI::Update(){
+Function UI::Update(){
     vec2 mousePos = Vec2(GetMousePosition());
     bool mousePressed = IsMouseButtonPressed(MOUSE_BUTTON_LEFT);
     bool mouseDown = IsMouseButtonDown(MOUSE_BUTTON_LEFT);
@@ -12,6 +12,16 @@ void UI::Update(){
     for (UIElement* element : elements){
         element->Update(mousePos, mousePressed, mouseDown);
     }
+
+    if (!IsMouseButtonReleased(MOUSE_BUTTON_LEFT)) return Function::None;
+
+    Function currentFunction = Function::None;
+    for (UIElement* element : elements){
+        if (element->GetType() != Type::Button) continue;
+        currentFunction = element->GetFunction();
+        if (currentFunction != Function::None) break;
+    }
+    return currentFunction;
 }
 
 

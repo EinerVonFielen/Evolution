@@ -25,4 +25,5 @@ class Scene{
 
     void CheckWindowSize();
     void ParseOptions(int argc, char* argv[]);
+    void ButtonFunctions(Function func);
 };

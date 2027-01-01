@@ -15,7 +15,7 @@ class UI{
     UI(){}
 
     void Draw();
-    void Update();
+    Function Update();
 
     void SetWindowSize(const uvec2 windowSize);
     void LoadFonts(const char* font_path);

@@ -3,7 +3,7 @@
 
 #define FRAMERATE 60
 
-#define PALETTE_ID 2
+#define PALETTE_ID 3
 
 
 
@@ -24,6 +24,14 @@ constexpr Color BASECOLOR_HIGHLIGHT = {0x39, 0x30, 0x4A, 0xFF};
 constexpr Color COLORACCENT_1       = {0x5B, 0xC0, 0xEB, 0xFF};
 constexpr Color COLORACCENT_2       = {0x9B, 0xC9, 0x95, 0xFF};
 constexpr Color COLORACCENT_3       = {0xC3, 0x23, 0x3F, 0xFF};
+
+#elif PALETTE_ID == 3
+
+constexpr Color BASECOLOR           = {0x1D, 0x35, 0x57, 0xFF};
+constexpr Color BASECOLOR_HIGHLIGHT = {0x45, 0x7B, 0x9D, 0xFF};
+constexpr Color COLORACCENT_1       = {0xA8, 0xDA, 0xDC, 0xFF};
+constexpr Color COLORACCENT_2       = {0xF1, 0xFA, 0xEE, 0xFF};
+constexpr Color COLORACCENT_3       = {0xE6, 0x39, 0x46, 0xFF};
 
 #else
 #error "Unsupported PALETTE_ID"

@@ -1,6 +1,7 @@
 #include "helper.hpp"
 
-enum Type{ Text, Button};
+enum class Type {Text, Button};
+enum class Function {None, MainMenu};
 
 class UIElement {
 
@@ -25,8 +26,14 @@ class UIElement {
     virtual void Update(vec2 mousePos, bool mouseCliked, bool mouseDown) = 0;
     virtual void Draw() = 0;
 
+    virtual Function GetFunction() = 0;
+
     void SetPosition(vec2 windowSize){
         position.now = position.offset + windowSize * position.anchor;
+    }
+
+    Type GetType(){
+        return type;
     }
 
     void inline Drawtext(const char * text, Vector2 pos, int size, Color color){
@@ -37,7 +44,7 @@ class UIElement {
         return MeasureTextEx(fonts[fontSize], text, fontSize * 10 + 10, 0.f);
     }
 
-    bool InBox(vec2 mousePos, vec2 boxPos, vec2 boxSize){
+    bool inline InBox(vec2 mousePos, vec2 boxPos, vec2 boxSize){
         if (mousePos.x > boxPos.x && mousePos.y > boxPos.y){
             if (mousePos.x < boxPos.x + boxSize.x && mousePos.y < boxPos.y + boxSize.y){
                 return true;
@@ -63,9 +70,10 @@ class FPSCounter : public UIElement{
         position.anchor = vec2(1, 1);
         position.offset = vec2(-60, - 35);
         position.layer = 10;
-        type = Text;
+        type = Type::Text;
     }
 
+    Function GetFunction() {return Function::None;}
 };
 
 
@@ -75,29 +83,31 @@ class MainMenuButton : public UIElement{
 
     const char* text;
     vec2 size;
-    bool pressed = false;
+    bool down = false;
+    Function function;
 
     public:
 
     void Draw() override {
-        Color drawColor = state.hovered ? (pressed ? COLORACCENT_3 : COLORACCENT_1) : COLORACCENT_2;
+        Color drawColor = state.hovered ? (down ? COLORACCENT_3 : COLORACCENT_1) : COLORACCENT_2;
         Drawtext(text, {position.now.x, position.now.y}, MAIN_MENU_TEXTSIZE, drawColor);
     }
 
     void Update(vec2 mousePos, [[maybe_unused]] bool mouseCliked, bool mouseDown) override {
         if (InBox(mousePos, position.now, size)){
             state.hovered = true;
-            if (mouseDown) pressed = true;
-            else pressed = false;
+            if (mouseDown) down = true;
+            else down = false;
         }    
         else {
             state.hovered = false;
-            pressed = false;
+            down = false;
         }
     }
 
-    MainMenuButton(vec2 pos, const char* text) : text(text){
-        type = Button;
+    MainMenuButton(vec2 pos, const char* text, Function func) : text(text){
+        type = Type::Button;
+        function = func;
         position.anchor = vec2(0, 1);
         position.offset = pos;
         position.layer = 5;
@@ -105,5 +115,8 @@ class MainMenuButton : public UIElement{
         size = Vec2(Measuretext(MAIN_MENU_TEXTSIZE, text));
     }
 
-
+    Function GetFunction() override {
+        if (state.hovered) return function;
+        else return Function::None;
+    }
 };
