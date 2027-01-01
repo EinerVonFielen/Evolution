@@ -26,6 +26,9 @@ void Scene::Init(int argc, char* argv[]){
     ui.SetWindowSize(window.size);
 
     ui.AddElement<FPSCounter>();
+    ui.AddElement<MainMenuButton>(vec2(100, -325), "Button 1");
+    ui.AddElement<MainMenuButton>(vec2(100, -250), "Button 2");
+    ui.AddElement<MainMenuButton>(vec2(100, -175), "Button 3");
 }
 
 

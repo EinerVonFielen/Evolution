@@ -10,6 +10,7 @@
 
 #include "glm/glm.hpp"
 #include "raylib.h"
+#include "preferences.hpp"
 #include <iostream>
 #include <vector>
 
@@ -33,4 +34,8 @@ char* aprintf(const char* format, Args... args){
     }
 
     return result;
+}
+
+vec2 inline Vec2(Vector2 vec){
+    return vec2(vec.x, vec.y);
 }

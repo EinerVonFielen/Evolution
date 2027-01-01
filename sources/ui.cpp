@@ -5,9 +5,12 @@
 
 
 void UI::Update(){
+    vec2 mousePos = Vec2(GetMousePosition());
+    bool mousePressed = IsMouseButtonPressed(MOUSE_BUTTON_LEFT);
+    bool mouseDown = IsMouseButtonDown(MOUSE_BUTTON_LEFT);
 
     for (UIElement* element : elements){
-        element->Update();
+        element->Update(mousePos, mousePressed, mouseDown);
     }
 }
 

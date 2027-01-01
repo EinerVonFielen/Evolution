@@ -1,5 +1,4 @@
 #include "helper.hpp"
-#include "preferences.hpp"
 #include "ui.hpp"
 
 class Scene{
