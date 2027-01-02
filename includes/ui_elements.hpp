@@ -13,7 +13,7 @@
 
 
 enum class Type {Text, Button};
-enum class Function {None, MainMenu, CloseAll};
+enum class Function {None, MainMenu, CloseAll, Debug};
 
 class UIElement {
 

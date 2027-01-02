@@ -21,6 +21,10 @@ class Scene{
 
     Scene(){}
 
+    ~Scene(){
+        ui.Clear();
+    }
+
     void Update();
     void Draw();
     void Init(int argc, char* argv[]);
@@ -36,4 +40,5 @@ class Scene{
     void ButtonFunctions(Function func);
     void MainMenu();
     void CloseAll();
+    void Debug();
 };

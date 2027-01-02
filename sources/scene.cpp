@@ -70,6 +70,9 @@ void Scene::ButtonFunctions(Function func){
         case Function::CloseAll:
             CloseAll();
             break;
+        case Function::Debug:
+            Debug();
+            break;
         case Function::None:
             break;
         default:
@@ -80,14 +83,22 @@ void Scene::ButtonFunctions(Function func){
 
 
 void Scene::MainMenu(){
+    ui.Clear();
 
     ui.AddElement<Text>("Evolution", vec2(100, 55), vec2(0, 0), BASECOLOR_HIGHLIGHT, 8);
     ui.AddElement<MainMenuButton>(vec2(100, -325), "Button 1", Function::MainMenu);
-    ui.AddElement<MainMenuButton>(vec2(100, -250), "Button 2", Function::None);
+    ui.AddElement<MainMenuButton>(vec2(100, -250), "Something", Function::Debug);
     ui.AddElement<MainMenuButton>(vec2(100, -175), "Close", Function::CloseAll);
 }
 
 
 void Scene::CloseAll(){
     state.shouldClose = true;
+}
+
+
+void Scene::Debug(){
+    ui.Clear();
+    ui.AddElement<Text>("Something", vec2(100, 55), vec2(0, 0), BASECOLOR_HIGHLIGHT, 8);
+    ui.AddElement<MainMenuButton>(vec2(100, -175), "Back", Function::MainMenu);
 }
