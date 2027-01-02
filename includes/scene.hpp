@@ -12,6 +12,10 @@ class Scene{
         int framerate;
     } window;
 
+    struct State{
+        bool shouldClose = false;
+    } state;
+
     UI ui;
 
 
@@ -25,5 +29,11 @@ class Scene{
 
     void CheckWindowSize();
     void ParseOptions(int argc, char* argv[]);
+    
+
+    // Functions for Buttons / Scenes
+
     void ButtonFunctions(Function func);
+    void MainMenu();
+    void CloseAll();
 };

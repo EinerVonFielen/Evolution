@@ -48,5 +48,13 @@ void UI::LoadFonts(const char* font_path){
 }
 
 
+void UI::Clear(){
+    for (UIElement* element : elements){
+        delete element;
+    }
+    elements.clear();
+}
+
+
 // private:
 

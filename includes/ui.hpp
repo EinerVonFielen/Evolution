@@ -19,6 +19,7 @@ class UI{
 
     void SetWindowSize(const uvec2 windowSize);
     void LoadFonts(const char* font_path);
+    void Clear();
 
     template<class T, typename... Args>
     void AddElement(Args&&... args){

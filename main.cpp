@@ -14,7 +14,7 @@ int main(int argc, char* argv[]) {
     SetTargetFPS(FRAMERATE);
     SetExitKey(KEY_NULL);
 
-    while(!WindowShouldClose()){
+    while(!WindowShouldClose() && !scene.state.shouldClose){
 
         scene.Update();
 

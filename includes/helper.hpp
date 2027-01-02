@@ -36,6 +36,16 @@ char* aprintf(const char* format, Args... args){
     return result;
 }
 
+
 vec2 inline Vec2(Vector2 vec){
     return vec2(vec.x, vec.y);
+}
+
+bool inline InBox(vec2 mousePos, vec2 boxPos, vec2 boxSize){
+    if (mousePos.x > boxPos.x && mousePos.y > boxPos.y){
+        if (mousePos.x < boxPos.x + boxSize.x && mousePos.y < boxPos.y + boxSize.y){
+            return true;
+        }
+    }
+    return false;
 }

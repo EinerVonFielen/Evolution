@@ -26,27 +26,12 @@ void Scene::Init(int argc, char* argv[]){
     ui.LoadFonts("resources/fonts/GoogleSans_17pt-Medium.ttf");
     ui.SetWindowSize(window.size);
 
-    ui.AddElement<FPSCounter>();
-    ui.AddElement<MainMenuButton>(vec2(100, -325), "Button 1", Function::MainMenu);
-    ui.AddElement<MainMenuButton>(vec2(100, -250), "Button 2", Function::None);
-    ui.AddElement<MainMenuButton>(vec2(100, -175), "Button 3", Function::None);
+    MainMenu();
 }
 
 
 
 // Private:
-
-
-void Scene::ButtonFunctions(Function func){
-
-    switch(func){
-        case Function::None:
-            break;
-        default:
-            cout << "Function for Button not implemented yet" << endl;
-            break;
-    }
-}
 
 
 void Scene::CheckWindowSize(){
@@ -69,4 +54,40 @@ void Scene::ParseOptions(int argc, char* argv[]){
                 cout << "No option -" << argv[i][1] << endl;
         }
     }
+}
+
+
+
+// Functions for Buttons / Scenes
+
+
+void Scene::ButtonFunctions(Function func){
+
+    switch(func){
+        case Function::MainMenu:
+            MainMenu();
+            break;
+        case Function::CloseAll:
+            CloseAll();
+            break;
+        case Function::None:
+            break;
+        default:
+            cout << "Function for Button not implemented yet" << endl;
+            break;
+    }
+}
+
+
+void Scene::MainMenu(){
+
+    ui.AddElement<Text>("Evolution", vec2(100, 55), vec2(0, 0), BASECOLOR_HIGHLIGHT, 8);
+    ui.AddElement<MainMenuButton>(vec2(100, -325), "Button 1", Function::MainMenu);
+    ui.AddElement<MainMenuButton>(vec2(100, -250), "Button 2", Function::None);
+    ui.AddElement<MainMenuButton>(vec2(100, -175), "Close", Function::CloseAll);
+}
+
+
+void Scene::CloseAll(){
+    state.shouldClose = true;
 }

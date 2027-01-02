@@ -1,7 +1,19 @@
 #include "helper.hpp"
 
+/*
+
+    FPSCounter()
+
+    MainMenuButton(vec2 pos, const char* text, Function func)
+
+    Text(const char* text, vec2 offset, vec2 anchor, Color color, int size)
+
+*/
+
+
+
 enum class Type {Text, Button};
-enum class Function {None, MainMenu};
+enum class Function {None, MainMenu, CloseAll};
 
 class UIElement {
 
@@ -25,8 +37,9 @@ class UIElement {
 
     virtual void Update(vec2 mousePos, bool mouseCliked, bool mouseDown) = 0;
     virtual void Draw() = 0;
+    virtual ~UIElement() = default;
 
-    virtual Function GetFunction() = 0;
+    virtual Function GetFunction(){ return Function::None; }
 
     void SetPosition(vec2 windowSize){
         position.now = position.offset + windowSize * position.anchor;
@@ -42,15 +55,6 @@ class UIElement {
 
     Vector2 inline Measuretext(int fontSize, const char* text){
         return MeasureTextEx(fonts[fontSize], text, fontSize * 10 + 10, 0.f);
-    }
-
-    bool inline InBox(vec2 mousePos, vec2 boxPos, vec2 boxSize){
-        if (mousePos.x > boxPos.x && mousePos.y > boxPos.y){
-            if (mousePos.x < boxPos.x + boxSize.x && mousePos.y < boxPos.y + boxSize.y){
-                return true;
-            }
-        }
-        return false;
     }
 };
 
@@ -73,7 +77,7 @@ class FPSCounter : public UIElement{
         type = Type::Text;
     }
 
-    Function GetFunction() {return Function::None;}
+    ~FPSCounter() override {}
 };
 
 
@@ -119,4 +123,33 @@ class MainMenuButton : public UIElement{
         if (state.hovered) return function;
         else return Function::None;
     }
+
+    ~MainMenuButton() override {}
+};
+
+
+class Text : public UIElement{
+
+    const char* text;
+    Color color;
+    int size;
+
+    public:
+
+    void Draw() override {
+        Drawtext(text, {position.now.x, position.now.y}, size, color);
+    }
+
+    void Update([[maybe_unused]] vec2 mousePos, [[maybe_unused]] bool mouseCliked, [[maybe_unused]] bool mouseDown) override {}
+
+    Text(const char* text, vec2 offset, vec2 anchor, Color color, int size)
+    : text(text), color(color), size(size)
+    {
+        type = Type::Text;
+        position.anchor = anchor;
+        position.offset = offset;
+        position.layer = 8;
+    }
+
+    ~Text() override {}
 };
